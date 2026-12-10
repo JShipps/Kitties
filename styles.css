@@ -1,0 +1,472 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  background: #120e0c;
+  color: #f6efe6;
+  overflow-x: clip;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(246, 206, 152, 0.28) #120e0c;
+}
+
+body {
+  min-height: 100vh;
+}
+
+/* Sticky scroll runway driving the mouse's journey across the cozy rug */
+.runway {
+  position: relative;
+  width: 100%;
+  height: 400vh;
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: #120e0c;
+  isolation: isolate;
+}
+
+/*
+ * Cover-scaled 16:9 world container:
+ * Guarantees the fireplace, window, rug, cats, and mouse stay locked
+ * in exact spatial harmony on every desktop and mobile aspect ratio.
+ */
+.scene-world {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100vw, 177.7778svh);
+  height: max(100svh, 56.25vw);
+  transform: translate(-50%, -50%);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Generic 2.5D depth plane */
+.layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.layer img {
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* ------------------------------------------------------------------ Room Backdrop */
+.layer--room {
+  z-index: 1;
+}
+
+.room-img {
+  position: absolute;
+  inset: -2.5%;
+  width: 105%;
+  height: 105%;
+  object-fit: cover;
+}
+
+.room-fire-glow {
+  position: absolute;
+  left: 4%;
+  top: 44%;
+  width: 34%;
+  height: 48%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at 44% 52%,
+    rgba(255, 166, 62, 0.36) 0%,
+    rgba(255, 118, 38, 0.16) 40%,
+    rgba(255, 92, 24, 0) 74%
+  );
+  mix-blend-mode: screen;
+  filter: blur(10px);
+  will-change: opacity, transform;
+}
+
+.room-lamp-glow {
+  position: absolute;
+  left: 65%;
+  top: 24%;
+  width: 26%;
+  height: 36%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at 50% 45%,
+    rgba(255, 224, 152, 0.28) 0%,
+    rgba(255, 198, 110, 0.1) 46%,
+    rgba(255, 180, 90, 0) 76%
+  );
+  mix-blend-mode: screen;
+  filter: blur(8px);
+  will-change: opacity, transform;
+}
+
+.fx-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.fx-canvas--back {
+  z-index: 3;
+}
+
+.fx-canvas--front {
+  z-index: 24;
+}
+
+/* ------------------------------------------------------------------ Cozy Woven Rug */
+.layer--rug {
+  z-index: 6;
+}
+
+.rug-wrap {
+  position: absolute;
+  left: 50%;
+  top: 81.5%;
+  width: 60%;
+  transform: translate(-50%, -50%);
+}
+
+.rug-img {
+  width: 100%;
+  height: auto;
+  filter:
+    drop-shadow(0 16px 24px rgba(14, 7, 3, 0.56))
+    drop-shadow(0 4px 8px rgba(14, 7, 3, 0.38))
+    brightness(0.95)
+    saturate(0.98);
+}
+
+/* ------------------------------------------------------------------ Animated 3D Cats */
+.layer--cats {
+  z-index: 12;
+}
+
+.cat-slot {
+  position: absolute;
+  bottom: 13.8%;
+  aspect-ratio: 1 / 1;
+  transform: translateX(-50%);
+  will-change: transform;
+}
+
+.cat-slot--1 {
+  left: 38.2%;
+  height: 45.2%;
+  bottom: 14.0%;
+}
+
+.cat-slot--2 {
+  left: 61.8%;
+  height: 46.8%;
+  bottom: 13.7%;
+}
+
+/* Grounded plush contact shadow under each cat on the rug */
+.cat-shadow {
+  position: absolute;
+  left: 50%;
+  bottom: 2.2%;
+  width: 56%;
+  height: 10%;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(16, 9, 5, 0.58) 0%,
+    rgba(16, 9, 5, 0.28) 54%,
+    rgba(16, 9, 5, 0) 78%
+  );
+  filter: blur(5px);
+  z-index: 0;
+}
+
+.cat-slot--1 .cat-shadow {
+  width: 46%;
+}
+
+.cat-slot--2 .cat-shadow {
+  width: 64%;
+}
+
+.cat-rig {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 94%;
+  will-change: transform;
+  /* Warm cozy evening light integration + gentle grounding drop shadow */
+  filter:
+    drop-shadow(0 10px 18px rgba(18, 9, 4, 0.38))
+    sepia(0.06)
+    brightness(0.97)
+    contrast(1.02);
+}
+
+.cat-rig > img {
+  position: absolute;
+  pointer-events: none;
+  max-width: none;
+}
+
+/* Fluffy animated tails tucked cleanly behind each cat's haunch */
+.cat-tail {
+  z-index: 0;
+  height: auto;
+  will-change: transform;
+}
+
+.cat-tail--1 {
+  left: 12.5%;
+  bottom: 10.5%;
+  width: 26%;
+  transform-origin: 82% 84%;
+}
+
+.cat-tail--2 {
+  right: 3.5%;
+  bottom: 10.5%;
+  width: 26%;
+  transform-origin: 20% 85%;
+}
+
+/* Independent twitching ears tucked cleanly behind the skull fur collar */
+.cat-ear {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  z-index: 1;
+  will-change: transform;
+}
+
+#cat-1-ear-left  { transform-origin: 35.74% 24.80%; }
+#cat-1-ear-right { transform-origin: 64.26% 24.80%; }
+#cat-2-ear-left  { transform-origin: 37.60% 27.05%; }
+#cat-2-ear-right { transform-origin: 62.70% 27.05%; }
+
+/* 3-Layer Masked Eye Rig */
+.cat-eye-base,
+.cat-eye-mask {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+}
+
+.cat-eye-base { z-index: 2; }
+
+.cat-eye-iris {
+  z-index: 3;
+  will-change: transform;
+}
+
+/* Independent blinking eyelids sitting strictly behind the eye cutout mask */
+.cat-lid {
+  position: absolute;
+  z-index: 4;
+  border-radius: 48% 48% 30% 30%;
+  transform-origin: top center;
+  transform: scaleY(0);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+/* Cat 1 eyelids (soft dark upper rim transitioning into warm white-grey lid fur) */
+.cat-lid--1-left {
+  left: 36.0%;
+  top: 31.0%;
+  width: 10.8%;
+  height: 8.4%;
+  background: linear-gradient(to bottom, #302d2f 0%, #dcd7d1 36%, #ebe6e0 86%, #2c2524 100%);
+}
+.cat-lid--1-right {
+  left: 53.3%;
+  top: 31.0%;
+  width: 10.8%;
+  height: 8.4%;
+  background: linear-gradient(to bottom, #302d2f 0%, #dcd7d1 36%, #ebe6e0 86%, #2c2524 100%);
+}
+
+/* Cat 2 eyelids (left eye is inside his black patch; right eye is inside his white cheek!) */
+.cat-lid--2-left {
+  left: 37.0%;
+  top: 32.0%;
+  width: 10.4%;
+  height: 8.2%;
+  background: linear-gradient(to bottom, #1c1b1e 0%, #2b292e 78%, #100e10 100%);
+}
+.cat-lid--2-right {
+  left: 52.8%;
+  top: 32.0%;
+  width: 10.4%;
+  height: 8.2%;
+  background: linear-gradient(to bottom, #e6e1db 0%, #f3efe9 82%, #3a302d 100%);
+}
+
+.cat-eye-mask { z-index: 5; }
+
+/* ------------------------------------------------------------------ Scurrying Mouse */
+.layer--mouse {
+  z-index: 18;
+}
+
+.mouse-actor {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 9.2%;
+  transform: translate(-50%, -72%);
+  will-change: transform;
+}
+
+.mouse-shadow {
+  position: absolute;
+  left: 50%;
+  bottom: 24%;
+  width: 60%;
+  height: 15%;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(16, 9, 5, 0.62) 0%,
+    rgba(16, 9, 5, 0.24) 55%,
+    rgba(16, 9, 5, 0) 80%
+  );
+  filter: blur(3px);
+  will-change: transform, opacity;
+}
+
+.mouse-flip {
+  width: 100%;
+  will-change: transform;
+}
+
+.mouse-bob {
+  width: 100%;
+  will-change: transform;
+}
+
+.mouse-img {
+  width: 100%;
+  height: auto;
+  filter:
+    drop-shadow(0 6px 10px rgba(18, 10, 5, 0.34))
+    sepia(0.08)
+    brightness(0.96);
+}
+
+/* ------------------------------------------------------------------ Vignette & Minimal Scroll Cue */
+.stage-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 48%, transparent 56%, rgba(12, 8, 6, 0.48) 100%),
+    linear-gradient(to bottom, rgba(12, 8, 6, 0.22) 0%, transparent 14%, transparent 86%, rgba(12, 8, 6, 0.5) 100%);
+}
+
+.scroll-cue {
+  position: absolute;
+  left: 50%;
+  bottom: 2.35rem;
+  transform: translateX(-50%);
+  z-index: 36;
+  width: 2rem;
+  height: 2rem;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 232, 198, 0.24);
+  background: rgba(18, 12, 9, 0.42);
+  color: rgba(255, 235, 206, 0.85);
+  backdrop-filter: blur(8px);
+  pointer-events: none;
+  animation: cueFloat 2.2s ease-in-out infinite;
+  transition: opacity 0.4s ease;
+}
+
+.scroll-cue svg {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+.scroll-cue.is-hidden {
+  opacity: 0;
+}
+
+.progress-track {
+  position: absolute;
+  left: 50%;
+  bottom: 1.15rem;
+  transform: translateX(-50%);
+  z-index: 35;
+  width: min(13rem, 42vw);
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(255, 235, 206, 0.16);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #f3b562, #ffd99c);
+  will-change: width;
+}
+
+@keyframes cueFloat {
+  0%, 100% { transform: translate(-50%, 0); }
+  50% { transform: translate(-50%, 5px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-cue {
+    animation: none;
+  }
+}
+
+/* Portrait / narrow viewports: ensure both cats + rug fit nicely inside the visible frame */
+@media (max-aspect-ratio: 11/10) {
+  .scene-world {
+    width: max(100vw, 138svh);
+    height: max(100svh, 72.46vw);
+  }
+  .rug-wrap {
+    width: 72%;
+    top: 82.5%;
+  }
+  .cat-slot--1 {
+    left: 34.5%;
+    height: 41%;
+    bottom: 14.5%;
+  }
+  .cat-slot--2 {
+    left: 65.5%;
+    height: 40%;
+    bottom: 14.8%;
+  }
+  .mouse-actor {
+    width: 12.5%;
+  }
+}
